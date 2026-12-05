@@ -150,6 +150,16 @@ summary::-webkit-details-marker{display:none}
 .sw[aria-pressed=true]{border-color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 16px;font-size:15px;z-index:40;display:none;gap:12px;align-items:center;max-width:calc(100vw - 32px)}
 #toast.show{display:flex}#toast button{background:none;border:0;color:inherit;font:inherit;font-weight:700;text-decoration:underline;min-height:36px;cursor:pointer}
+.gl{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.gb{display:flex;flex-direction:column;align-items:flex-start;gap:1px;border:1px solid var(--line);background:var(--bg);border-radius:9px;padding:5px 9px;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.gb .ge{font-family:var(--en);font-size:16px;line-height:1.3}.gb .gz{font-size:13px;line-height:1.3;color:var(--mut)}
+.gb.k-ph{border-color:var(--red);background:var(--reds)}.gb.k-ph .gz{color:var(--redt);font-weight:700}
+.gb.k-ff .gz{color:var(--gold)}.gb.k-fn{border-style:dashed}.gb.k-fn .ge{color:var(--mut)}
+.glz{font-size:18px;line-height:1.7;font-weight:500;background:var(--card);border-radius:10px;padding:8px 12px;margin-top:4px}
+.lnk{background:none;border:0;padding:6px 0;color:var(--redt);font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.exl{margin:6px 0;padding:8px 10px;background:var(--card);border-radius:10px}.exi{padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}.exi:last-child{border:0}
+.exi input{min-height:38px;font-size:15px}
+.sense{background:var(--card);border-radius:12px;padding:10px 12px;margin:10px 0}
 .phr{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .qzh{font-size:clamp(26px,6vw,34px);font-weight:700;line-height:1.3;margin:8px 0 4px}
 .blank{color:var(--redt);font-weight:700;border-bottom:2px solid var(--red);padding:0 3px}
@@ -83296,7 +83306,7 @@ step into power	上臺,執政,奪取政權
 step into the breach	補缺,代替
 step into the picture	被捲入,有牽連;引人注目
 step it	跳舞, 步行
-step off	結婚, 死
+step off	走下, 離開, 下車
 step off the carpet	結婚,娶妻
 step off the deep end	倉促上陣, 死
 step on	踩上..., 踏上...
@@ -87351,7 +87361,7 @@ function wordList(){
     if(!v&&!l&&!p)h+=`<p class="mut sm" style="margin-top:12px">字典裡找不到「${esc(q)}」。可以到設定新增自訂名詞。</p>`}
   if(!D.words.length)return h+'<div class="empty"><p><b>單字本是空的</b><br><span class="mut">在文章裡點單字，按「加入單字本」就會出現在這裡，之後每天自動安排複習。</span></p></div>';
   if(!L.length)return h+'<p class="mut" style="margin-top:16px">單字本裡沒有符合的單字。</p>';
-  return h+L.map(w=>{const s=qs.get(w.key),a=w.artId&&artOf(w.artId),isP=/\s/.test(w.word);return `<div class="wrow"><div><span class="hw">${esc(w.word)}</span> <span class="mut sm">${esc(w.ipa)} ${isP?'':esc(w.pos)}</span>${w.ff?' <span class="tag g">FF14</span>':isP?' <span class="tag">片語</span>':''}<div class="z">${esc(w.zh)}</div>${w.more&&!w.ff?`<div class="mut sm">${esc(w.more.replace(/\|/g,'；').slice(0,120))}</div>`:''}${w.sentence?`<div class="mut sm" style="font-family:var(--en)">${hiWord(w.sentence,w.surface||w.word)}</div>`:''}
+  return h+L.map(w=>{const s=qs.get(w.key),a=w.artId&&artOf(w.artId),isP=/\s/.test(w.word);return `<div class="wrow"><div><span class="hw">${esc(w.word)}</span> <span class="mut sm">${esc(w.ipa)} ${isP?'':esc(w.pos)}</span>${w.ff?' <span class="tag g">FF14</span>':isP?' <span class="tag">片語</span>':''}<div class="z">${esc(w.zh)}</div>${w.more&&!w.ff?`<div class="mut sm">${esc(w.more.replace(/\|/g,'；').slice(0,120))}</div>`:''}${w.ff?(w.sentence?`<div class="mut sm" style="font-family:var(--en)">${hiWord(w.sentence,w.surface||w.word)}</div>`:''):(st.wopen===w.key?exListHTML(w):(w.sentence?`<div class="mut sm" style="font-family:var(--en)">${hiWord(w.sentence,w.surface||w.word)}</div>`:''))+`<button class="lnk" data-a="wex" data-v="${esc(w.key)}">例句 ${exOf(w).length}${senses(w).size>1?` · ${senses(w).size} 種詞義`:''}　${st.wopen===w.key?'▴ 收起':'▾ 看全部、設定詞義'}</button>`}
   ${w.ff?'<div class="mut xs">不列入測驗與複習</div>':`<div class="xs" style="margin-top:2px"><span class="lv" title="熟練度">${dots(boxOf(w))}</span> <span class="mut">${LVL[boxOf(w)]} · 下次複習 ${fmtDue(dueOf(w))}${s?` · 答對 ${s.r}/${s.t}`:''}</span></div>`}<div class="mut xs">${a?'來源：'+esc(a.title):''}</div></div>
   <div class="row" style="align-items:flex-start;flex-wrap:nowrap"><button class="btn ic" data-a="say" data-v="${esc(w.word)}" aria-label="發音">${I.spk}</button><button class="btn ic" data-a="delw" data-v="${esc(w.id)}" aria-label="刪除">${I.del}</button></div></div>`}).join('');
 }
@@ -87375,7 +87385,7 @@ function qPrompt(it,ch){
     case 'zh2en':return `<div class="qzh">${esc(it.zh)}</div><div class="mut">${esc(it.pos)} 哪一個英文字是這個意思？</div>`;
     case 'cloze':return `<div class="mut">選出最適合填入空格的字</div><div class="ctx big2">${blanked(it.ctx.s,it.word,ch)}</div>`;
     case 'spell':return `<div class="qzh">${esc(it.zh)}</div><div class="mut">${esc(it.pos)} 拼出這個英文字（原形或句中形式都可以）　提示：<b style="font-family:var(--en)">${esc(it.lemma[0])}</b> 開頭，共 ${it.lemma.replace(/\s/g,'').length} 個字母</div>${it.ctx&&it.ctx.s&&blankRe(it.word).test(it.ctx.s)?`<div class="ctx">${blanked(it.ctx.s,it.word,ch)}</div>`:''}`;
-    default:return `<div class="row"><div class="qword">${esc(it.word)}</div><button class="btn ic" data-a="say" data-v="${esc(it.word)}" aria-label="發音">${I.spk}</button></div><div class="mut">這個字是什麼意思？</div>${it.ctx&&it.ctx.s?`<div class="ctx">${hiWord(it.ctx.s,it.word)}</div>`:''}`;
+    default:return `<div class="row"><div class="qword">${esc(it.word)}</div><button class="btn ic" data-a="say" data-v="${esc(it.word)}" aria-label="發音">${I.spk}</button></div><div class="mut">這個字是什麼意思？${it.multi?'<span class="tag n" style="margin-left:6px">多義字 · 依這句作答</span>':''}</div>${it.ctx&&it.ctx.s?`<div class="ctx">${hiWord(it.ctx.s,it.word)}</div>`:''}`;
   }
 }
 function vQuiz(){
@@ -87413,7 +87423,7 @@ function wrongCard(i,idx){
   ${e&&parts(e.tr).length>1?`<div class="mut sm">${parts(e.tr).slice(1,3).map(p=>esc(p.pos+' '+items(p.m).slice(0,3).join('、'))).join('；')}</div>`:''}
   <div class="mut sm" style="margin-top:2px">${i.type==='spell'?'你寫':'你選'}：<span style="color:var(--bad)">${esc(i.pick||'（空白）')}</span></div>
   ${i.ctx&&i.ctx.s?`<div class="mut xs" style="margin-top:8px">在文章${a?`《${esc(a.title)}》`:''}中的用法：</div>${ctxHTML({...i.ctx,w:i.word})}`:'<div class="mut xs" style="margin-top:8px">（這題不是從文章出的，沒有原文句子）</div>'}
-  <div class="row">${saved?'<span class="mut sm">已在單字本</span>':`<button class="btn" data-a="addwr" data-v="${idx}">加入單字本</button>`}${a&&i.ctx&&i.ctx.p!=null?`<button class="btn ghost" data-a="jump" data-v="${idx}">到文章看這段 ›</button>`:''}</div></div>`;
+  <div class="row">${i.ctx&&i.ctx.s?`<button class="btn ghost" data-a="glosss" data-v="${esc(i.ctx.s)}">整句翻譯</button>`:''}${saved?'<span class="mut sm">已在單字本</span>':`<button class="btn" data-a="addwr" data-v="${idx}">加入單字本</button>`}${a&&i.ctx&&i.ctx.p!=null?`<button class="btn ghost" data-a="jump" data-v="${idx}">到文章看這段 ›</button>`:''}</div></div>`;
 }
 function vRecords(){
   const Q=D.quizzes;if(!Q.length)return '<div class="empty"><p><b>還沒有測驗紀錄</b><br><span class="mut">完成一次測驗或每日複習後，成績會保存在這裡。</span></p></div>';
@@ -87473,6 +87483,141 @@ addEventListener('scroll',()=>{if(route.p!=='read')return;const a=artOf(route.id
 function flushProgress(){if(!progPending)return;const{id,pct,y}=progPending;progPending=null;D.progress[id]={pct,y,ts:Date.now()};save()}
 addEventListener('pagehide',flushProgress);
 
+/* ---------- example sentences & per-sentence senses ---------- */
+const normS=s=>String(s||'').replace(/\s+/g,' ').trim();
+function exOf(w){if(!Array.isArray(w.ex)){w.ex=[];if(w.sentence&&!w.ff)w.ex.push({s:normS(w.sentence).slice(0,400),a:w.artId||'',sur:w.surface||w.word,zh:'',u:0})}return w.ex}
+function addEx(w,o){if(w.ff)return -1;const ex=exOf(w),s=normS(o.s).slice(0,400);if(!s)return -1;let i=ex.findIndex(x=>x.s.toLowerCase()===s.toLowerCase());
+  if(i<0){if(ex.length>=15)return -1;ex.push({s,a:o.a||'',p:o.p==null||o.p===''?null:+o.p,sur:o.sur||w.surface||w.word,zh:'',u:0});i=ex.length-1}
+  else if(o.p!=null&&o.p!==''&&ex[i].p==null){ex[i].p=+o.p;ex[i].a=o.a||ex[i].a}
+  return i}
+const senseOf=(w,x)=>x&&x.zh?x.zh:w.zh;
+function senses(w){const m=new Map();for(const x of exOf(w)){const z=senseOf(w,x);m.set(z,(m.get(z)||0)+1)}if(!m.size)m.set(w.zh,0);return m}
+const WTOK=/[A-Za-z]+(?:['’][A-Za-z]+)*/g;
+function sentToks(s){const ffs=ffFind(s),toks=[];for(const m of s.matchAll(WTOK)){if(ffs.some(f=>m.index>=f.s&&m.index<f.e))continue;const r=m[0].toLowerCase().replace(/’/g,"'");toks.push({t:m[0],i:m.index,r,l:lemma(r)})}return toks}
+function formIn(w,s,T){T=T||sentToks(s);const ws=w.word.toLowerCase().split(/\s+/);
+  if(ws.length===1){const t=ws[0],lt=lemma(t)||t;const k=T.find(x=>x.r===t||(x.l&&(x.l===t||x.l===lt)));return k?k.t:null}
+  for(let i=0;i<T.length;i++){const e=matchAt(T,i,ws);if(e>i)return s.slice(T[i].i,T[e-1].i+T[e-1].t.length)}
+  return null}
+function harvest(arts,words){const W=(words||D.words).filter(w=>!w.ff&&w.word);if(!W.length)return 0;let n=0;
+  for(const a of arts)blocksOf(a.text).forEach((b,pi)=>{if(b.h)return;for(const s of sentencesOf(b.t)){const low=s.toLowerCase();let T=null;
+    for(const w of W){const f0=w.word.toLowerCase().split(/\s+/)[0];if(!low.includes(f0.slice(0,Math.min(3,f0.length))))continue;T=T||sentToks(s);
+      const f=formIn(w,s,T);if(f){const L=exOf(w).length;addEx(w,{s,a:a.id,p:pi,sur:f});if(exOf(w).length>L)n++}}}});
+  return n}
+function pickEx(w){const ex=exOf(w);if(!ex.length)return null;let C=ex;
+  if(boxOf(w)>=2&&ex.length>1)C=ex.slice(1); // familiar: test it in sentences other than the one it was learned from
+  if(C.length>1&&w.lastS)C=C.filter(x=>x.s!==w.lastS);
+  const m=Math.min(...C.map(x=>x.u||0));const x=shuffle(C.filter(x=>(x.u||0)===m))[0];x.u=(x.u||0)+1;w.lastS=x.s;return x}
+function exListHTML(w){const ex=exOf(w);if(!ex.length)return '<p class="mut sm">還沒有例句。在文章裡點這個字，就會自動記下那一句。</p>';
+  return `<div class="exl"><p class="mut xs" style="margin:0 0 4px">每一句可以填不同的意思（多義字）。複習時會輪流用這些句子出題，熟悉之後改用別的句子考你。</p>${ex.map((x,i)=>`<div class="exi"><div style="font-family:var(--en)">${hiWord(x.s,x.sur||w.word)}</div>
+  <div class="row" style="gap:6px;margin-top:6px;flex-wrap:nowrap"><input class="exzh" data-k="${esc(w.key)}" data-i="${i}" value="${esc(senseOf(w,x))}" aria-label="這句裡的意思" style="flex:1;min-width:0"><button class="btn ic" data-a="glosss" data-v="${esc(x.s)}" aria-label="整句翻譯" title="整句翻譯">譯</button><button class="btn ic" data-a="delex" data-v="${esc(w.key)}|${i}" aria-label="刪除例句">${I.del}</button></div>
+  <div class="mut xs">${i===0?'收藏時的句子':'例句 '+(i+1)}${x.a&&artOf(x.a)?' · 出自《'+esc(artOf(x.a).title)+'》':''}${x.u?` · 出題過 ${x.u} 次`:''}</div></div>`).join('')}</div>`}
+/* ---------- whole-sentence breakdown translation (dictionary based) ---------- */
+const FW={a:'一個',an:'一個',the:'',i:'我',me:'我',my:'我的',mine:'我的',you:'你',your:'你的',yours:'你的',he:'他',him:'他',his:'他的',she:'她',her:'她',hers:'她的',it:'它',its:'它的',we:'我們',us:'我們',our:'我們的',they:'他們',them:'他們',their:'他們的',
+  myself:'我自己',yourself:'你自己',himself:'他自己',herself:'她自己',itself:'它自己',ourselves:'我們自己',themselves:'他們自己',
+  this:'這',that:'那',these:'這些',those:'那些',am:'是',is:'是',are:'是',was:'是',were:'是',be:'是',been:'',being:'',do:'',does:'',did:'',have:'有',has:'有',had:'有',
+  will:'會',would:'會',can:'能',could:'能',shall:'將',should:'應該',may:'可能',might:'可能',must:'必須',ca:'能',wo:'會',not:'不',"n't":'不',no:'沒有',never:'從不',
+  and:'和',or:'或',but:'但是',so:'所以',because:'因為',if:'如果',when:'當',while:'當',although:'雖然',though:'雖然',than:'比',as:'當作',until:'直到',unless:'除非',since:'自從',
+  of:'的',in:'在',on:'在',at:'在',to:'到',from:'從',with:'和',without:'沒有',for:'為了',by:'由',about:'關於',into:'進入',onto:'到…上',over:'越過',under:'在…下',through:'穿過',between:'在…之間',among:'在…之中',across:'橫越',toward:'朝向',towards:'朝向',against:'對抗',within:'在…之內',during:'在…期間',around:'在…周圍',behind:'在…後面',beyond:'超越',upon:'在…上',before:'之前',after:'之後',like:'像',
+  who:'（他們）',whom:'（那人）',whose:'誰的',which:'（那個）',what:'什麼',where:'在那裡',why:'為什麼',how:'如何',there:'那裡',here:'這裡',
+  all:'所有',some:'一些',any:'任何',every:'每個',each:'每個',many:'許多',much:'很多',more:'更',most:'最',other:'其他',another:'另一個',such:'這樣的',very:'非常',too:'也',also:'也',just:'剛剛',only:'只',still:'仍然',already:'已經',even:'甚至',again:'再次',then:'然後',now:'現在',yet:'還',ever:'曾經',
+  "'m":'是',"'re":'是',"'ll":'會',"'ve":'已經',"'d":'會'};
+const G_DET=new Set('a an the my your his her its our their this that these those some any every each no another many much more most such several few both either neither'.split(' '));
+const G_PREP=new Set('of in on at to from with without for by about into onto over under through between among across toward towards against within during around behind beyond upon like'.split(' '));
+const G_SUBJ=new Set('i you he she it we they'.split(' '));
+const G_AUX=new Set('will would can could shall should may might must do does did to ca wo'.split(' '));
+const G_BE=new Set('am is are was were be been being'.split(' '));
+const G_ADV=new Set("not n't never already still also just only even really always often then now yet ever".split(' '));
+const G_PUN={',':'，','.':'。','!':'！','?':'？',';':'；',':':'：','(':'（',')':'）','—':'——','–':'——','…':'……'};
+const cleanZh=s=>String(s).replace(/[（(][^）)]*[）)]/g,'').replace(/\[[^\]]*\]/g,'').replace(/^的/,'').trim();
+const posOf=p=>p.split(/\s*&\s*/);
+function pickSense(e,want){const P=parts(e.tr);if(!P.length)return{pos:'',zh:''};const p=(want&&P.find(p=>posOf(p.pos).some(x=>want.includes(x))))||P[0];
+  const it=items(p.m).map(cleanZh).filter(x=>x&&x.length<=8);return{pos:p.pos,zh:it[0]||cleanZh(items(p.m)[0]||'')}}
+const hasPos=(e,want)=>!!e&&parts(e.tr).some(p=>posOf(p.pos).some(x=>want.includes(x)));
+const W_N=['n.'],W_V=['v.','vt.','vi.'],W_A=['a.','adj.'],W_AD=['ad.','adv.'];
+const kindOf=pos=>{const p=posOf(pos);return p.some(x=>W_V.includes(x))?'v':p.includes('n.')?'n':p.some(x=>W_A.includes(x))?'a':p.some(x=>W_AD.includes(x))?'ad':'x'};
+function gTokens(s){const ffs=ffFind(s),out=[];const re=/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*|[^\sA-Za-z0-9]/g;let m;
+  while((m=re.exec(s))){const f=ffs.find(x=>m.index>=x.s&&m.index<x.e);
+    if(f){if(!out.length||out[out.length-1].ff!==f)out.push({t:s.slice(f.s,f.e),ff:f,r:'\u0001'});continue}
+    const t=m[0].replace(/’/g,"'");
+    if(!/[A-Za-z0-9]/.test(t)){out.push({t,p:true,r:'\u0000'});continue}
+    const c=t.match(/^(.+?)(n't|'m|'re|'s|'ll|'ve|'d)$/i);
+    if(c&&c[1].length>0){const b=c[1];out.push({t:b,r:b.toLowerCase(),l:lemma(b)});out.push({t:c[2],r:c[2].toLowerCase(),l:null,clit:true})}
+    else out.push({t,r:t.toLowerCase(),l:lemma(t)})}
+  return out}
+function gPhrase(T,i){let best=null;
+  for(const key of pkeys(T[i]))for(const ws of PFIRST.get(key)||[]){if(ws.length<2||ws.length>6||/^(a|an|the)$/.test(ws[0])||ws.some(x=>HOLE.has(x)||x==='doing'||x==="one's"||x==='oneself'))continue;
+    if(!ws.some(x=>!(x in FW)))continue;
+    const e=matchAt(T,i,ws);if(e===i+ws.length&&(!best||ws.length>best.ws.length)){const tr=PHR.get(ws.join(' '));const zh=cleanZh(items(short(tr).zh)[0]||'');if(zh)best={ws,e,zh,tr}}}
+  return best}
+const IRR=new Map('said:say told:tell went:go came:come saw:see took:take made:make got:get gave:give found:find thought:think knew:know left:leave felt:feel brought:bring began:begin kept:keep held:hold stood:stand heard:hear meant:mean met:meet ran:run sat:sit spoke:speak wrote:write became:become fell:fall led:lead lost:lose paid:pay sent:send built:build understood:understand fought:fight caught:catch taught:teach bought:buy chose:choose drew:draw drove:drive ate:eat flew:fly forgot:forget grew:grow hid:hide lay:lie rose:rise rode:ride sang:sing shook:shake slept:sleep spent:spend stole:steal struck:strike swore:swear threw:throw woke:wake wore:wear won:win sought:seek broke:break froze:freeze blew:blow bit:bite bound:bind dealt:deal fed:feed fled:flee forgave:forgive hung:hang knelt:kneel laid:lay lent:lend sold:sell shone:shine stuck:stick swept:sweep swung:swing tore:tear wept:weep gone:go done:do seen:see taken:take given:give known:know spoken:speak written:write broken:break chosen:choose driven:drive eaten:eat fallen:fall forgotten:forget frozen:freeze hidden:hide ridden:ride risen:rise shaken:shake stolen:steal sworn:swear thrown:throw woken:wake worn:wear grown:grow drawn:draw flown:fly blown:blow begun:begin sung:sing born:bear withdrew:withdraw overcame:overcome arose:arise awoke:awake beheld:behold'.split(' ').map(x=>x.split(':')));
+const pastLike=t=>IRR.has(t)||t.length>3&&!/ing$/.test(t)&&(/[^e]ed$|eed$/.test(t)||(INFL.has(t)&&INFL.get(t)!==t&&!/s$/.test(t)));
+const isPast=(t,l)=>pastLike(t)||(!!l&&t!==l&&!/ing$|s$/.test(t)&&INFL.get(t)===l);
+function verbBase(r){const C=[IRR.get(r),INFL.get(r)];for(const[x,y]of[['ied','y'],['ed',''],['ed','e'],['d',''],['ing',''],['ing','e'],['es',''],['s','']])if(r.endsWith(x)&&r.length>x.length+1){const b=r.slice(0,-x.length)+y;C.push(b);if(/(.)\1$/.test(b))C.push(b.slice(0,-1))}
+  for(const c of C){const e=c&&DICT.get(c);if(e&&hasPos(e,W_V))return e}return null}
+const TIMEU=new Set('year years day days week weeks month months hour hours minute minutes moment second seconds night nights while time'.split(' '));
+function glossSentence(s){
+  s=normS(s);const T=gTokens(s),C=[];let q=false;
+  const nextWord=(i)=>{for(let k=i;k<T.length;k++){if(T[k].p)return null;if(!G_ADV.has(T[k].r))return T[k]}return null};
+  for(let i=0;i<T.length;i++){const t=T[i];let prev=null;for(let k=C.length-1;k>=0;k--){const c=C[k];if(c.kind==='ad'||(c.kind==='fn'&&G_ADV.has(c.en.toLowerCase())))continue;prev=c;break}
+    if(t.p){let z=G_PUN[t.t];if(/["“”]/.test(t.t)){z=q?'」':'「';q=!q}C.push({kind:'p',en:t.t,zh:z||t.t});continue}
+    if(t.ff){const v=FF.get(t.ff.k);C.push({kind:'ff',en:t.t,zh:v?v.zh:t.t,ffk:t.ff.k});continue}
+    const ph=t.clit?null:gPhrase(T,i);
+    if(ph){const v=hasPos(DICT.get(ph.ws[0]),W_V)&&!G_PREP.has(ph.ws[0]);let zh=ph.zh;if(v&&isPast(t.r,ph.ws[0])&&!(prev&&(prev.be||prev.have)))zh+='了';
+      C.push({kind:'ph',en:T.slice(i,ph.e).map(x=>x.t).join(' ').replace(/ (n't|'\w+)/g,'$1'),zh,key:ph.ws.join(' '),k2:v?'v':'n'});i=ph.e-1;continue}
+    const r=t.r;
+    if(t.clit&&r==="'s"){const pv=prev&&prev.en.toLowerCase(),n=T[i+1];if(n&&n.r==='going'&&T[i+2]&&T[i+2].r==='to'){C.push({kind:'fn',en:t.t,zh:'',be:true});continue}if(/^(he|she|it|that|there|what|who|here)$/.test(pv)&&n&&/ing$/.test(n.r)){C.push({kind:'fn',en:t.t,zh:'正在',be:true});continue}C.push({kind:'fn',en:t.t,zh:/^(it|he|she|that|there|what|who|here|this|where|how)$/.test(pv)?'是':'的'});continue}
+    if(r in FW){let zh=FW[r];const c={kind:'fn',en:t.t,zh,det:G_DET.has(r),prep:G_PREP.has(r)};
+      if(G_BE.has(r)||r==="'m"||r==="'re"){c.be=true;const n=nextWord(i+1);if(prev&&prev.there){c.zh='有';}else if(n&&n.r==='going'&&T[i+2]&&T[i+2].r==='to')c.zh='';else if(n&&!n.p&&!n.ff&&/ing$/.test(n.r)&&n.r.length>4)c.zh='正在';else if(n&&!n.ff&&!n.p&&isPast(n.r,n.l))c.zh='被'}
+      else if(r==='have'||r==='has'||r==='had'||r==="'ve"){c.have=true;const n=nextWord(i+1);c.zh=n&&!n.ff&&isPast(n.r,n.l)?'已經':'有'}
+      else if(r==='do'||r==='does'||r==='did'){const n=T[i+1];c.zh=n&&(n.r==='not'||n.r==="n't"||G_SUBJ.has(n.r))?'':'做'}
+      else if(r==='to'){const n=T[i+1];if(n&&!n.p&&!n.ff&&!G_DET.has(n.r)&&n.l&&hasPos(DICT.get(n.l),W_V)&&!/^[A-Z]/.test(n.t)){c.zh='';c.inf=true}}
+      else if(r==='so'||r==='too'){const n=T[i+1],ne=n&&n.l&&DICT.get(n.l);if(ne&&(hasPos(ne,W_A)||/ly$/.test(n.r))&&!(n.r in FW))c.zh=r==='so'?'這麼':'太'}
+      else if(r==='most'||r==='more'||r==='many'){const n=T[i+1],ne=n&&n.l&&DICT.get(n.l);if(r==='most'&&ne&&!(n.r in FW)&&hasPos(ne,W_N)&&!hasPos(ne,W_A))c.zh='大多數'}
+      else if(r==='a'||r==='an'){for(let k=i+1;k<=i+2&&k<T.length;k++)if(TIMEU.has(T[k].r)){c.zh='一';break}}
+      else if(r==='there'){const n=T[i+1];if(n&&G_BE.has(n.r)){c.zh='';c.there=true}}
+      else if(r==='that'&&prev&&(prev.kind==='n'||prev.kind==='v'||prev.kind==='ff'))c.zh='';
+      C.push(c);continue}
+    const e=t.l?DICT.get(t.l):null;
+    if(!e){C.push({kind:'x',en:t.t,zh:/^[A-Z]/.test(t.t)?t.t:''});continue}
+    let want=null;const nx=T[i+1],ne=nx&&!nx.p&&!nx.ff&&nx.l?DICT.get(nx.l):null;
+    if(/ly$/.test(r)&&hasPos(e,W_AD))want=W_AD;
+    else if(prev&&(prev.det||prev.prep||prev.kind==='a'||(prev.kind==='fn'&&/的$/.test(prev.zh))))want=(hasPos(e,W_A)&&ne&&hasPos(ne,W_N)&&!(nx.r in FW))?W_A:W_N;
+    else if(prev&&(G_SUBJ.has(prev.en.toLowerCase())||prev.inf||G_AUX.has(prev.en.toLowerCase())||/^(not|n't|never|'ll|'d)$/.test(prev.en.toLowerCase())||prev.kind==='n'||prev.kind==='ff'||(prev.kind==='x'&&prev.zh)||prev.be&&/ing$|ed$/.test(r)||prev.have))want=W_V;
+    else if(t.r!==t.l&&/(ing|ed)$/.test(r))want=W_V;
+    let ee=e;if((want===W_V||(prev&&(prev.be||prev.have)&&pastLike(r)))&&!hasPos(e,W_V)){const vb=verbBase(r);if(vb){ee=vb;want=W_V}}
+    else if(want===W_V&&pastLike(r)&&e.w.toLowerCase()===r){const vb=verbBase(r);if(vb)ee=vb}
+    const sn=pickSense(ee,want);let kind=kindOf(sn.pos),zh=sn.zh;if(prev&&prev.be&&prev.zh==='被')zh=zh.replace(/^被/,'');
+    if(kind==='v'&&isPast(r,t.l)&&!(prev&&(prev.be||prev.have))&&!/了$/.test(zh))zh+='了';
+    C.push({kind,en:t.t,zh,lem:ee.w})}
+  return{ch:C,lit:literal(C)}}
+const NPK=new Set(['n','a','ff','x']);
+function literal(C){const L=C.map(c=>({...c}));
+  for(let i=0;i<L.length;i++){const c=L[i];if(!(c.kind==='fn'&&c.en.toLowerCase()==='of'))continue;
+    let a=i;while(a>0&&(NPK.has(L[a-1].kind)||(L[a-1].kind==='fn'&&/的$/.test(L[a-1].zh))))a--;if(a>0&&L[a-1].det)a--;
+    let b=i+1;if(b<L.length&&L[b].det)b++;while(b<L.length&&(NPK.has(L[b].kind)||L[b].kind==='ad'))b++;
+    const A=L.slice(a,i),B=L.slice(i+1,b);if(!A.some(x=>x.kind!=='a'&&!x.det)||!B.some(x=>NPK.has(x.kind)))continue;
+    L.splice(a,b-a,...B,{kind:'fn',en:'',zh:'的'},...A);i=a+B.length+A.length}
+  const npEnd=(b)=>{if(b<L.length&&L[b].det)b++;while(b<L.length&&(NPK.has(L[b].kind)||L[b].kind==='ad'||(L[b].kind==='fn'&&L[b].zh==='的'&&b+1<L.length&&NPK.has(L[b+1].kind))))b++;return b};
+  const zhOf=A=>A.map(x=>x.zh||'').join('');
+  for(let i=0;i<L.length;i++){const c=L[i];if(!c.zh||!c.zh.includes('…'))continue;const b=npEnd(i+1);if(b>i+1){c.zh=c.zh.replace('…',zhOf(L.slice(i+1,b)));L.splice(i+1,b-i-1)}else c.zh=c.zh.replace('…','')}
+  const MOVE=new Set('at in on from during inside within near by'.split(' ')),AUXZ=/^(會|能|不|沒有|已經|正在|應該|可能|必須|將|將要|被|是|從不|仍然|也|剛剛|只|還|再次)$/;
+  for(let i=1;i<L.length;i++){const c=L[i],w=c.en.toLowerCase();if(c.kind!=='fn'||!MOVE.has(w)||c.moved)continue;const b=npEnd(i+1);if(b===i+1)continue;
+    let j=i-1;while(j>=0&&(NPK.has(L[j].kind)||L[j].det||(L[j].kind==='fn'&&L[j].zh==='的')))j--;
+    if(j<0||!(L[j].kind==='v'||(L[j].kind==='ph'&&L[j].k2==='v')))continue;
+    if(w==='by'){let k=j-1;while(k>=0&&L[k].kind==='ad')k--;if(k>=0&&L[k].be&&L[k].zh==='被'){const NP=L.slice(i+1,b);L.splice(i,b-i);L.splice(k+1,0,...NP);i=b-1;continue}}
+    let k=j;while(k>0&&(L[k-1].kind==='ad'||(L[k-1].kind==='fn'&&AUXZ.test(L[k-1].zh||'-'))||(L[k-1].kind==='fn'&&L[k-1].zh===''&&!L[k-1].det)))k--;
+    const PP=L.slice(i,b);PP[0]={...PP[0],moved:true};L.splice(i,b-i);L.splice(k,0,...PP);i=b-1}
+  let out='';for(const c of L){let z=c.zh||'';if(!z)continue;if(c.kind==='p'){out=out.replace(/[，、]$/,'')+z;continue}if(z==='的'&&/的$/.test(out))continue;out+=z}
+  return out.replace(/是(正在|被|已經)/g,'$1').replace(/正在已經/g,'已經在')}
+function glossHTML(o){const G=o.g;
+  let h=`<div class="row" style="flex-wrap:nowrap"><b class="sp">整句拆解翻譯</b><button class="btn ic" data-a="say" data-v="${esc(o.s)}" aria-label="朗讀這句">${I.spk}</button>${closeBtn}</div>
+  <div class="ctx" style="margin-top:8px">${esc(o.s)}</div>
+  <div class="gl">${G.ch.map((c,i)=>c.kind==='p'?'':`<button class="gb k-${c.kind}" data-a="glw" data-v="${i}"><span class="ge">${esc(c.en)}</span><span class="gz">${esc(c.zh||'—')}</span></button>`).join('')}</div>
+  <div class="mut xs" style="margin-top:6px">直譯</div><div class="glz">${esc(G.lit)}</div>
+  <p class="mut xs" style="margin:6px 0 0">用內建字典逐字、逐片語拆開再拼起來的直譯，語序可能不太自然，主要幫你看懂句子結構。紅框是片語，虛線是功能詞；點任何一格看完整解釋。</p>`;
+  if(o.list&&o.list.length>1)h+=`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn" data-a="glnav" data-v="-1"${o.i<=0?' disabled':''}>‹ 上一句</button><span class="sp mut sm" style="text-align:center">第 ${o.i+1} / ${o.list.length} 句</span><button class="btn" data-a="glnav" data-v="1"${o.i>=o.list.length-1?' disabled':''}>下一句 ›</button></div>`;
+  return h}
+function openGloss(o){o.type='gloss';o.s=o.list[o.i];o.g=glossSentence(o.s);openSheet(o)}
 /* ---------- sheets ---------- */
 const findW=w=>{const k=keyOf(w),l=/\s/.test(String(w).trim())?null:lemma(w);return D.words.find(x=>x.key===k||keyOf(x.surface||'')===k||(l&&x.key===keyOf(l)))};
 const has=w=>!!findW(w);
@@ -87482,6 +87627,7 @@ function openWord(o){
   if(o.ff){o.v=FF.get(o.ff);const l=o.v&&o.v.common?lemma(o.word.split(/\s+/).pop()):null;o.e=o.v&&o.v.common&&!o.word.includes(' ')&&l?DICT.get(l):null}
   else if(/\s/.test(o.word.trim())){const k=o.word.trim().toLowerCase().replace(/\s+/g,' ');if(PHR.has(k))o.phm={p:k,tr:PHR.get(k)}}
   else{const l=lemma(o.word);o.e=l?DICT.get(l):null}
+  const sw=!o.ff&&o.sentence?findW(o.e?o.e.w:o.word):null;if(sw&&!sw.ff){o.exi=addEx(sw,{s:o.sentence,a:o.artId,p:o.p,sur:o.word});save()}
   o.type='word';openSheet(o);
 }
 function logLook(o){
@@ -87498,6 +87644,7 @@ function drawSheet(){
   if(o.type==='menu'){const a=artOf(route.id);sheet.innerHTML=`<div class="row"><b class="sp">${esc(a.title)}</b>${closeBtn}</div>
     <button class="mi" data-a="afav">${a.fav?'★ 取消收藏':'☆ 加入收藏'}</button><button class="mi" data-a="raplay0">朗讀整篇（從目前位置）</button><button class="mi" data-a="go" data-v="e-${esc(a.id)}">編輯文章</button><button class="mi" data-a="quizart" data-v="${esc(a.id)}">測驗這篇文章</button><button class="mi" data-a="restart">從頭開始讀</button><button class="mi d" data-a="dela">${st.armed==='a'+a.id?'確定刪除這篇文章？':'刪除文章'}</button>`;return}
   if(o.type==='toc'){const a=artOf(route.id);const H=blocksOf(a.text).filter(b=>b.h);sheet.innerHTML=`<div class="row"><b class="sp">目錄</b>${closeBtn}</div>`+H.map((b,i)=>`<button class="mi" data-a="ch" data-v="${i}">${i+1}. ${esc(b.t)}</button>`).join('');return}
+  if(o.type==='gloss'){sheet.innerHTML=glossHTML(o);return}
   if(o.type==='selhint'){sheet.innerHTML=`<div class="row"><b class="sp">選取片語</b>${closeBtn}</div><p style="margin:6px 0">已從「<b style="font-family:var(--en)">${esc(o.word)}</b>」開始，請再點<b>片語的最後一個字</b>（同一段裡）。</p><p class="mut sm" style="margin:0">例如要查 look forward to：先點 look，按「選取片語」，再點 to。</p>`;return}
   if(o.type==='phrase'){const m=o.m,w=findW(m?m.p:o.text);
     let h=`<div class="row" style="flex-wrap:nowrap"><span class="hw sp" style="font-size:24px">${esc(o.text)}</span><button class="btn ic" data-a="say" data-v="${esc(o.text)}" aria-label="發音">${I.spk}</button>${closeBtn}</div>`;
@@ -87507,7 +87654,7 @@ function drawSheet(){
     h+=w?`<div class="row"><span class="sp"><span class="mut sm">已收藏為</span><br><b>${esc(w.zh)}</b></span><button class="btn" data-a="unsavep">移除</button></div>`:`<label class="f" for="ownzh" style="margin-top:4px">存進單字本的意思</label><input id="ownzh" value="${esc(m?short(m.tr).zh:'')}" placeholder="輸入中文意思"><button class="btn pri full" data-a="savep" style="margin-top:10px">＋ 加入單字本</button>`;
     sheet.innerHTML=h;return}
   const w=findW(o.word),e=o.e,v=o.v,ph=o.phm;
-  let h=`<div class="row" style="flex-wrap:nowrap"><span class="hw sp">${esc(v?v.en:e?e.w:o.word)}</span><button class="btn ic" data-a="say" data-v="${esc(v?v.en:e?e.w:o.word)}" aria-label="發音">${I.spk}</button>${closeBtn}</div>`;
+  let h=(o.back?`<button class="btn ghost" data-a="glback" style="min-height:34px;margin:-4px 0 6px;padding:0 10px">‹ 回到整句</button>`:'')+`<div class="row" style="flex-wrap:nowrap"><span class="hw sp">${esc(v?v.en:e?e.w:o.word)}</span><button class="btn ic" data-a="say" data-v="${esc(v?v.en:e?e.w:o.word)}" aria-label="發音">${I.spk}</button>${closeBtn}</div>`;
   if(v){h+=`<div style="margin-top:6px"><span class="tag g">FF14 · ${FFCAT[v.cat]||'用語'}</span><span class="tag n">不列入測驗</span></div><div class="zhb">${esc(v.zh)}</div>${v.note?`<div class="mut">${esc(v.note)}</div>`:''}`;
     if(e)h+=`<div class="mut xs" style="margin-top:12px">一般英文意思</div><ul class="defs">${parts(e.tr).slice(0,3).map(p=>`<li><i>${esc(p.pos)}</i>${esc(p.m)}</li>`).join('')}</ul>`}
   else if(e){h+=`<div class="mut">${e.w.toLowerCase()!==o.word.toLowerCase()?`<b>${esc(o.word)}</b> 是 ${esc(e.w)} 的變化形　`:''}${esc(phon(e.ph))}</div>`;
@@ -87518,14 +87665,21 @@ function drawSheet(){
   if(o.phr&&o.phr.length)h+=`<div class="mut xs" style="margin-top:10px">這句裡的片語</div>`+o.phr.map((p,i)=>`<div class="phr"><div class="sp"><b style="font-family:var(--en)">${esc(p.text)}</b>${p.p!==p.text.toLowerCase()?` <span class="mut xs">${esc(p.p)}</span>`:''}<div class="sm">${esc(parts(p.tr).map(x=>(x.pos?x.pos+' ':'')+x.m).join('；').slice(0,90))}</div></div>${has(p.p)?'<span class="mut xs">已收藏</span>':`<button class="btn" data-a="savephr" data-v="${i}">收藏</button>`}</div>`).join('');
   if(o.lookN>=3&&!w&&!v)h+=`<div class="tip" style="border-color:var(--gold)">這個字你已經查過 ${o.lookN} 次了，建議加入單字本，之後每天複習。</div>`;
   if(o.sentence)h+=`<div class="ctx">${hiWord(o.sentence,o.word)}</div>`;
-  if(o.p!=null)h+=`<div class="row" style="margin-bottom:12px;gap:8px"><button class="btn" data-a="saysent">${I.spk} 朗讀這句</button><button class="btn" data-a="rafrom">從這句開始朗讀</button><button class="btn" data-a="selstart">選取片語</button></div>`;
-  if(w)h+=`<div class="row"><span class="sp"><span class="mut sm">已收藏為</span><br><b>${esc(w.zh)}</b>${w.ff?'':` <span class="mut xs">· ${LVL[boxOf(w)]} · 下次複習 ${fmtDue(dueOf(w))}</span>`}</span><button class="btn" data-a="unsave">移除</button></div>`;
+  if(o.p!=null)h+=`<div class="row" style="margin-bottom:12px;gap:8px"><button class="btn" data-a="saysent">${I.spk} 朗讀這句</button><button class="btn" data-a="rafrom">從這句開始朗讀</button><button class="btn" data-a="selstart">選取片語</button><button class="btn" data-a="gloss">整句翻譯</button></div>`;
+  if(w)h+=`<div class="row"><span class="sp"><span class="mut sm">已收藏為</span><br><b>${esc(w.zh)}</b>${w.ff?'':` <span class="mut xs">· ${LVL[boxOf(w)]} · 下次複習 ${fmtDue(dueOf(w))}</span>`}</span><button class="btn" data-a="unsave">移除</button></div>`+senseHTML(w,o,e);
   else h+=`<label class="f" for="ownzh" style="margin-top:4px">存進單字本的意思${v?'':'（可改成句中的意思）'}</label><input id="ownzh" value="${esc(v?v.zh:e?short(e.tr).zh:ph?short(ph.tr).zh:'')}" placeholder="輸入中文意思"><button class="btn pri full" data-a="save" style="margin-top:10px">＋ 加入單字本</button>`;
   sheet.innerHTML=h;
 }
+function senseHTML(w,o,e){if(w.ff||o.exi==null||o.exi<0)return '';const ex=exOf(w),x=ex[o.exi];if(!x)return '';const S=senses(w),cur=senseOf(w,x);
+  const ch=[...new Set([...S.keys(),...(e?parts(e.tr).slice(0,4).map(p=>cleanZh(items(p.m)[0]||'')):[])])].filter(Boolean).slice(0,7);
+  return `<div class="sense"><div class="mut xs">已累計 ${ex.length} 個例句（這句是第 ${o.exi+1} 句）${S.size>1?` · 記了 ${S.size} 種詞義`:''}</div>
+  <div class="f" style="margin:6px 0 2px;font-weight:700;font-size:14px">這句裡是什麼意思？</div><div class="chips wrap" style="margin:2px 0 4px">${ch.map(z=>`<button class="chip" data-a="sensechip" data-v="${esc(z)}" aria-pressed="${z===cur}">${esc(z)}</button>`).join('')}</div>
+  <div class="row" style="flex-wrap:nowrap;gap:8px;margin-top:0"><input id="sensezh" value="${esc(cur)}" placeholder="自己填這句的意思" style="flex:1;min-width:0"><button class="btn" data-a="savesense">記下</button></div>
+  <div class="mut xs" style="margin-top:4px">多義字可以每一句記不同的意思，複習時會依句子考對應的意思。</div></div>`}
 function saveWord(o){
   const key=keyOf(o.word);if(D.words.some(x=>x.key===key))return;
-  put('words',{id:key,key,word:String(o.word),surface:String(o.surface||o.word),ipa:String(o.ipa||''),pos:String(o.pos||''),zh:String(o.zh||''),more:String(o.more||''),sentence:String(o.sentence||'').slice(0,400),artId:String(o.artId||''),ff:!!o.ff,box:0,due:today(),created:Date.now()});
+  put('words',{id:key,key,word:String(o.word),surface:String(o.surface||o.word),ipa:String(o.ipa||''),pos:String(o.pos||''),zh:String(o.zh||''),more:String(o.more||''),sentence:String(o.sentence||'').slice(0,400),artId:String(o.artId||''),ff:!!o.ff,box:0,due:today(),created:Date.now(),ex:o.sentence&&!o.ff?[{s:normS(o.sentence).slice(0,400),a:String(o.artId||''),p:o.p==null||o.p===''?null:+o.p,sur:String(o.surface||o.word),zh:'',u:0}]:[]});
+  if(!o.ff){const w=D.words.find(x=>x.key===key);harvest(D.articles,[w]);save()}
 }
 
 /* ---------- tapping words and phrases in the reader ---------- */
@@ -87622,9 +87776,10 @@ function makeQ(b,pool,types){
 const baseFromEntry=(word,e,ctx,artId)=>{const s=short(e.tr);return{word,lemma:e.w,pos:s.pos,zh:s.zh,ctx,artId}};
 const light=W=>W.map(w=>({word:w.surface&&!/\s/.test(w.surface)?w.surface:w.word,lemma:w.word,pos:w.pos||''}));
 function savedBase(w,P){
-  let wrong=shuffle([...new Set(P.filter(x=>x.zh&&x.zh!==w.zh).map(x=>x.zh))]).slice(0,3);if(wrong.length<3)wrong=wrong.concat(distract(w.pos,w.zh,3-wrong.length));
-  const sur=w.surface&&w.sentence&&blankRe(w.surface).test(w.sentence)?w.surface:w.word;
-  return{word:sur,lemma:w.word,pos:w.pos==='片語'?'':(w.pos||''),zh:w.zh,ctx:w.sentence?{s:w.sentence,prev:'',next:''}:null,artId:w.artId,key:w.key,zhWrong:wrong};
+  const x=pickEx(w),S=senses(w),zh=x?senseOf(w,x):w.zh,bad=new Set([...S.keys()].flatMap(items));
+  let wrong=shuffle([...new Set(P.filter(y=>y!==w&&y.zh&&!items(y.zh).some(z=>bad.has(z))).map(y=>y.zh))]).slice(0,3);if(wrong.length<3)wrong=wrong.concat(distract(w.pos,[...S.keys()].join('、'),3-wrong.length));
+  const sen=x?x.s:w.sentence,sur0=x?x.sur:w.surface,sur=sur0&&sen&&blankRe(sur0).test(sen)?sur0:w.word;
+  return{word:sur,lemma:w.word,pos:w.pos==='片語'?'':(w.pos||''),zh,ctx:sen?{s:sen,prev:'',next:'',p:x&&x.p!=null?x.p:undefined}:null,artId:x?x.a:w.artId,key:w.key,zhWrong:wrong,multi:S.size>1};
 }
 function startQuiz(review){
   const types=qtypes(),n=st.qn;let label,bases,pool;
@@ -87650,7 +87805,7 @@ function startQuiz(review){
   }
   const its=bases.filter(b=>b.zh).map(b=>makeQ(b,pool,types));
   if(!its.length){toast('出題失敗，請換個範圍');return false}
-  st.quiz={items:its,i:0,srcLabel:label,review:!!review,done:false};
+  st.quiz={items:its,i:0,srcLabel:label,review:!!review,done:false};save();
   if(its[0].type==='listen')speak(its[0].word);
   return true;
 }
@@ -87709,8 +87864,8 @@ document.addEventListener('click',e=>{
     case 'close':return closeSheet();
     case 'save':{const o=st.sh,ee=o.e;const zh=($('#ownzh')?.value||'').trim();if(!zh)return toast('請先填寫中文意思');
       if(o.v)saveWord({word:o.v.en,surface:o.word,zh,more:o.v.note,sentence:o.sentence,artId:o.artId,ff:true});
-      else saveWord({word:ee?ee.w:o.word,surface:o.word,ipa:ee?phon(ee.ph):'',pos:ee?short(ee.tr).pos:'',zh,more:ee?ee.tr:'',sentence:o.sentence,artId:o.artId});
-      rerender();return toast('已加入單字本')}
+      else saveWord({word:ee?ee.w:o.word,surface:o.word,ipa:ee?phon(ee.ph):'',pos:ee?short(ee.tr).pos:'',zh,more:ee?ee.tr:'',sentence:o.sentence,artId:o.artId,p:o.p});
+      if(o.sentence&&!o.v)o.exi=0;rerender();const nw=findW(ee?ee.w:o.word);return toast(nw&&exOf(nw).length>1?`已加入單字本，另外在文章裡找到 ${exOf(nw).length-1} 個例句`:'已加入單字本')}
     case 'unsave':{const w=findW(st.sh.word);if(w){del('words',w.id);rerender();toast('已從單字本移除','復原',()=>{put('words',w);rerender()})}return}
     case 'delw':{const w=D.words.find(x=>x.id===v);del('words',v);rerender();return toast('已刪除 '+w.word,'復原',()=>{put('words',w);rerender()})}
     case 'addtag':{const d=st.draft;if(!d.tags.includes(v))d.tags.push(v);b.remove();$('#tagc').innerHTML=tagChips(d);return}
@@ -87731,11 +87886,19 @@ document.addEventListener('click',e=>{
     case 'hsave':{const r=D.looks[v],ee=DICT.get(v);if(!ee)return toast('字典沒有這個字，請在文章中點它並自己填意思');saveWord({word:ee.w,surface:r.w,ipa:phon(ee.ph),pos:short(ee.tr).pos,zh:short(ee.tr).zh,more:ee.tr,sentence:r.s||'',artId:r.a||''});rerender();return toast('已加入單字本')}
     case 'hdel':delete D.looks[v];save();return rerender();
     case 'hclear':if(st.armed!=='hclear'){st.armed='hclear';return rerender()}st.armed=null;D.looks={};save();return rerender();
-    case 'savephr':{const o=st.sh,p=o.phr[+v];saveWord({word:p.p,surface:p.text,pos:'片語',zh:short(p.tr).zh||p.tr.slice(0,30),more:p.tr,sentence:o.sentence,artId:o.artId});rerender();return toast('已收藏片語')}
+    case 'savephr':{const o=st.sh,p=o.phr[+v];saveWord({word:p.p,surface:p.text,pos:'片語',zh:short(p.tr).zh||p.tr.slice(0,30),more:p.tr,sentence:o.sentence,artId:o.artId,p:o.p});rerender();return toast('已收藏片語')}
     case 'savep':{const o=st.sh,zh=($('#ownzh')?.value||'').trim();if(!zh)return toast('請先填寫中文意思');saveWord({word:o.m?o.m.p:o.text.toLowerCase(),surface:o.text,pos:'片語',zh,more:o.m?o.m.tr:'',sentence:o.sentence,artId:o.artId});rerender();return toast('已收藏片語')}
     case 'unsavep':{const o=st.sh,w=findW(o.m?o.m.p:o.text);if(w){del('words',w.id);rerender();toast('已從單字本移除')}return}
     case 'selstart':{const o=st.sh;const sp0=document.querySelector('#reader .w.on');st.sel={p:o.p,s:o.off,e:o.off+o.word.length};if(sp0){sp0.classList.remove('on');sp0.classList.add('sel')}st.sh={type:'selhint',word:o.word};return drawSheet()}
     case 'saysent':return speak(st.sh.sentence);
+    case 'gloss':{const o=st.sh,pe=document.querySelector(`#reader [data-p="${o.p}"]`),me=normS(o.sentence);let list=pe?sentencesOf(pe.textContent):[];let i=list.findIndex(x=>normS(x)===me);if(i<0)i=list.findIndex(x=>me.includes(normS(x))||normS(x).includes(me));if(i<0){list=[o.sentence];i=0}return openGloss({list,i,artId:o.artId})}
+    case 'glosss':return openGloss({list:[v],i:0});
+    case 'glnav':{const o=st.sh;o.i=Math.max(0,Math.min(o.list.length-1,o.i+ +v));return openGloss(o)}
+    case 'glw':{const o=st.sh,c=o.g.ch[+v];if(!c)return;if(c.kind==='ff')return openWord({word:c.en,ff:c.ffk,sentence:o.s,artId:o.artId,back:o});return openWord({word:c.kind==='ph'?c.key:c.en.replace(/^'/,''),sentence:o.s,artId:o.artId,back:o})}
+    case 'glback':return openSheet(st.sh.back);
+    case 'wex':st.wopen=st.wopen===v?null:v;return rerender();
+    case 'delex':{const[k,i]=v.split('|'),w=D.words.find(x=>x.key===k);if(!w)return;const ex=exOf(w);if(ex.length<=1)return toast('至少要留一個例句');const r=ex.splice(+i,1)[0];if(i==='0'&&ex[0]){w.sentence=ex[0].s;w.surface=ex[0].sur;w.artId=ex[0].a}save();rerender();return toast('已刪除例句','復原',()=>{ex.splice(+i,0,r);save();rerender()})}
+    case 'sensechip':case 'savesense':{const o=st.sh,w=findW(o.e?o.e.w:o.word),x=w&&exOf(w)[o.exi];if(!x)return;const val=(b.dataset.a==='sensechip'?v:($('#sensezh')?.value||'')).trim();if(!val)return toast('請填寫意思');x.zh=val===w.zh?'':val;save();drawSheet();return toast('已記下這句的意思')}
     case 'rafrom':{const o=st.sh;return raStart(o.p,o.off)}
     case 'raplay0':closeSheet();if(RA.on){if(RA.playing)raPause();else{RA.playing=true;raSpeak()}return}return raStart();
     case 'raplay':RA.playing=true;return raSpeak();
@@ -87769,7 +87932,7 @@ function saveArticle(){
   if(!wc(text))return toast('請貼上英文文章內容');
   const pend=($('#etg')?.value||'').trim();if(pend&&!d.tags.includes(pend))d.tags.push(pend);
   const a={id:d.id||uid('a'),folderId:d.folderId||D.folders[0].id,title:String(d.title||'').trim()||text.split(/\s+/).slice(0,6).join(' '),text,tags:d.tags,fav:!!d.fav,created:d.created||Date.now(),updated:Date.now()};
-  put('articles',a);st.draft=null;toast(canStore?'文章已儲存':'無法存入瀏覽器，請匯出備份');
+  put('articles',a);harvest([a]);save();st.draft=null;toast(canStore?'文章已儲存':'無法存入瀏覽器，請匯出備份');
   if(d.id)return back('r-'+a.id);location.replace('#r-'+a.id);
 }
 scrim.addEventListener('click',closeSheet);
@@ -87784,6 +87947,7 @@ document.addEventListener('input',e=>{const id=e.target.id,v=e.target.value;
   if(st.fdraft){if(id==='fn')st.fdraft.name=v;if(id==='fd')st.fdraft.desc=v}
 });
 document.addEventListener('change',e=>{const id=e.target.id,v=e.target.value;
+  if(e.target.classList.contains('exzh')){const w=D.words.find(x=>x.key===e.target.dataset.k),x=w&&exOf(w)[+e.target.dataset.i],val=v.trim();if(x){x.zh=!val||val===w.zh?'':val;save();toast('已記下這句的意思')}return}
   if(id==='wsrc'){st.wsrc=v;$('#wlist').innerHTML=wordList()}
   if(id==='wsort'){st.wsort=v;$('#wlist').innerHTML=wordList()}
   if(id==='vsel'){D.prefs.voice=v;save();speak('Hello, adventurer.')}
@@ -87814,7 +87978,7 @@ async function doInstall(){
 if(isWeb()&&'serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 
 /* ---------- start ---------- */
-setTimeout(()=>{loadDict();load();D.prefs={...PREFS,...(D.prefs||{})};if(!D.looks||typeof D.looks!=='object')D.looks={};applyPrefs();buildFF();route=parse();render()},0);
+setTimeout(()=>{loadDict();load();D.prefs={...PREFS,...(D.prefs||{})};if(!D.looks||typeof D.looks!=='object')D.looks={};applyPrefs();buildFF();route=parse();render();setTimeout(()=>{const W=D.words.filter(w=>!w.ff&&!Array.isArray(w.ex));if(W.length){harvest(D.articles,W);save()}},600)},0);
 }
 </script>
 </body>
